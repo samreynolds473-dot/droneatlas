@@ -1,6 +1,7 @@
 User-Agent: *
 Allow: /
 Disallow: /api/
+Disallow: /drafts/
 
 Host: https://droneatlas.co.il
 Sitemap: https://droneatlas.co.il/sitemap.xml
