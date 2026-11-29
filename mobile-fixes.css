@@ -166,6 +166,65 @@
     padding-block: 0.75rem;
     text-align: center;
   }
+
+  /* Room so the fixed WhatsApp button does not sit on the footer contact line. */
+  footer {
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  a.da-whatsapp-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.35rem;
+    min-height: 44px;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a.da-whatsapp-row .da-whatsapp-icon {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+    color: #25d366;
+  }
+}
+
+/* The button is inserted only on phones. Hidden by default so a resize
+   cannot flash it on desktop before the script removes it. */
+.da-whatsapp {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  a.da-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    z-index: 40;
+    width: 56px;
+    height: 56px;
+    inset-inline-end: calc(1rem + env(safe-area-inset-inline-end, 0px));
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    border-radius: 999px;
+    background: #25d366;
+    color: #fff;
+    box-shadow: 0 8px 22px rgb(0 0 0 / 28%);
+    text-decoration: none;
+  }
+
+  a.da-whatsapp[hidden] {
+    display: none;
+  }
+
+  a.da-whatsapp svg {
+    width: 30px;
+    height: 30px;
+    display: block;
+  }
 }
 
 /* Social row. Visible on desktop and mobile; only the new links are styled. */
