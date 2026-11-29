@@ -175,6 +175,32 @@
     display: none !important;
   }
 
+  /* Footer phone and email: one row each, with an icon added after load. */
+  footer p:has(> a[href^="tel:"]) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+  }
+
+  footer p:has(> a[href^="tel:"]) > span[aria-hidden="true"] {
+    display: none;
+  }
+
+  footer a[href^="tel:"],
+  footer a[href^="mailto:"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  footer .da-contact-icon {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+    color: var(--color-accent, #1fc160);
+  }
+
   /* Room so the fixed WhatsApp button does not sit on the footer contact line. */
   footer {
     padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
