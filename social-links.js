@@ -7,9 +7,9 @@
 */
 (function () {
   var URLS = {
-    facebook: "",
-    instagram: "",
-    linkedin: ""
+    facebook: "https://www.facebook.com/profile.php?id=61596738010806",
+    instagram: "https://www.instagram.com/droneatlas.il",
+    linkedin: "https://www.linkedin.com/company/droneatlas/"
   };
 
   window.DRONEATLAS_SOCIAL = URLS;
@@ -137,16 +137,23 @@
     });
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", schedule);
-  } else {
+  var ready = false;
+  function start() {
+    if (ready) return;
+    ready = true;
     schedule();
+    new MutationObserver(function () {
+      if (ready) schedule();
+    }).observe(document.documentElement, {
+      childList: true,
+      subtree: true
+    });
   }
 
-  new MutationObserver(schedule).observe(document.documentElement, {
-    childList: true,
-    subtree: true
-  });
+  if (document.readyState === "complete") start();
+  else window.addEventListener("load", start);
 
-  window.addEventListener("pageshow", schedule);
+  window.addEventListener("pageshow", function () {
+    if (ready) schedule();
+  });
 })();
