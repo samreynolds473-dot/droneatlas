@@ -102,6 +102,22 @@
 
   window.addEventListener("resize", syncRestoration);
 
+  document.addEventListener(
+    "click",
+    function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+      var link = event.target.closest && event.target.closest("a");
+      if (!link) return;
+      if (!link.hasAttribute("hreflang") && !link.hasAttribute("hrefLang")) return;
+      var href = link.getAttribute("href");
+      if (!href || href.charAt(0) !== "/") return;
+      event.preventDefault();
+      event.stopPropagation();
+      location.assign(href);
+    },
+    true
+  );
+
   var WA_PAGE = "https://droneatlas.co.il/whatsapp/";
   var WA_ICON =
     '<svg class="da-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2a7.3 7.3 0 0 0-6.3 11L4.4 19.6l4.5-1.2A7.3 7.3 0 1 0 12 4.2z"/><path d="M9.1 10.1c.15 1.5 1.45 2.8 3 3.2.35.08.7 0 1-.25l.55-.6c.15-.15.4-.15.55-.05l1.15.45c.25.1.4.35.3.6-.25.7-1 1.15-1.75 1.05-2-.15-3.9-2.05-4.35-4-.15-.7.15-1.4.8-1.65l.45-.15c.2-.08.4 0 .5.15l.45.8c.1.15.08.35-.05.5l-.4.35z"/></svg>';

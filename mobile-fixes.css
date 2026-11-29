@@ -20,6 +20,34 @@
   header.fixed > .container-x {
     flex-direction: row-reverse;
   }
+
+  /* The language switch sits under a long service list, below a phone screen.
+     Pull it to the top of the open menu and give it a 44px target. */
+  #mobile-nav:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #mobile-nav > ul {
+    order: 2;
+  }
+
+  #mobile-nav > div {
+    order: 1;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+    justify-content: flex-start;
+  }
+
+  #mobile-nav > a.btn {
+    order: 3;
+  }
+
+  #mobile-nav a[hrefLang] {
+    min-width: 44px;
+    min-height: 44px;
+    height: 44px;
+  }
 }
 
 @media (max-width: 767px) {
