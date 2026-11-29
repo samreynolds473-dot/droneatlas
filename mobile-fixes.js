@@ -252,6 +252,12 @@
     applyWhatsApp();
     nudgeLidarPhoto();
     applyFooterContact();
+    [300, 1000].forEach(function (delay) {
+      window.setTimeout(function () {
+        applyWhatsApp();
+        applyFooterContact();
+      }, delay);
+    });
     window.addEventListener("resize", function () {
       scheduleWhatsApp();
       applyFooterContact();
@@ -284,6 +290,8 @@
         if (narrow && contactParagraphs().length && !document.querySelector("a.da-whatsapp-row")) {
           scheduleWhatsApp();
         }
+        var tel = document.querySelector('footer a[href^="tel:"]');
+        if (narrow && tel && !tel.querySelector(".da-contact-icon")) applyFooterContact();
       }).observe(document.body, { childList: true, subtree: true });
     }
   }
