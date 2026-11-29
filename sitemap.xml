@@ -404,59 +404,90 @@
 <loc>https://droneatlas.co.il/he/blog/</loc>
 <lastmod>2026-11-29</lastmod>
 <xhtml:link rel="alternate" hreflang="he-IL" href="https://droneatlas.co.il/he/blog/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://droneatlas.co.il/en/blog/" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/blog/" />
 <priority>0.6</priority>
 </url>
 <url>
 <loc>https://droneatlas.co.il/he/blog/drone-mapping-cost/</loc>
 <lastmod>2026-11-29</lastmod>
+<xhtml:link rel="alternate" hreflang="he-IL" href="https://droneatlas.co.il/he/blog/drone-mapping-cost/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://droneatlas.co.il/en/blog/drone-mapping-cost/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/blog/drone-mapping-cost/" />
 <priority>0.6</priority>
 </url>
 <url>
 <loc>https://droneatlas.co.il/he/blog/stockpile-volume-calculation/</loc>
 <lastmod>2026-11-25</lastmod>
+<xhtml:link rel="alternate" hreflang="he-IL" href="https://droneatlas.co.il/he/blog/stockpile-volume-calculation/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://droneatlas.co.il/en/blog/stockpile-volume-calculation/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/blog/stockpile-volume-calculation/" />
 <priority>0.6</priority>
 </url>
 <url>
 <loc>https://droneatlas.co.il/he/blog/lidar-vs-photogrammetry/</loc>
 <lastmod>2026-11-22</lastmod>
+<xhtml:link rel="alternate" hreflang="he-IL" href="https://droneatlas.co.il/he/blog/lidar-vs-photogrammetry/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://droneatlas.co.il/en/blog/lidar-vs-photogrammetry/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/blog/lidar-vs-photogrammetry/" />
 <priority>0.6</priority>
 </url>
 <url>
 <loc>https://droneatlas.co.il/he/blog/what-is-orthophoto/</loc>
 <lastmod>2026-11-18</lastmod>
+<xhtml:link rel="alternate" hreflang="he-IL" href="https://droneatlas.co.il/he/blog/what-is-orthophoto/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://droneatlas.co.il/en/blog/what-is-orthophoto/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/blog/what-is-orthophoto/" />
 <priority>0.6</priority>
 </url>
 <url>
 <loc>https://droneatlas.co.il/he/blog/building-facade-inspection/</loc>
 <lastmod>2026-11-15</lastmod>
+<xhtml:link rel="alternate" hreflang="he-IL" href="https://droneatlas.co.il/he/blog/building-facade-inspection/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://droneatlas.co.il/en/blog/building-facade-inspection/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/blog/building-facade-inspection/" />
 <priority>0.6</priority>
 </url>
 <url>
 <loc>https://droneatlas.co.il/he/blog/solar-panel-hot-spots/</loc>
 <lastmod>2026-11-11</lastmod>
+<xhtml:link rel="alternate" hreflang="he-IL" href="https://droneatlas.co.il/he/blog/solar-panel-hot-spots/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://droneatlas.co.il/en/blog/solar-panel-hot-spots/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/blog/solar-panel-hot-spots/" />
 <priority>0.6</priority>
 </url>
 
 <url>
 <loc>https://droneatlas.co.il/he/blog/dtm-vs-dsm/</loc>
 <lastmod>2026-11-08</lastmod>
+<xhtml:link rel="alternate" hreflang="he-IL" href="https://droneatlas.co.il/he/blog/dtm-vs-dsm/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://droneatlas.co.il/en/blog/dtm-vs-dsm/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/blog/dtm-vs-dsm/" />
 <priority>0.6</priority>
 </url>
 
 <url>
 <loc>https://droneatlas.co.il/he/blog/ground-control-points-accuracy/</loc>
 <lastmod>2026-11-04</lastmod>
+<xhtml:link rel="alternate" hreflang="he-IL" href="https://droneatlas.co.il/he/blog/ground-control-points-accuracy/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://droneatlas.co.il/en/blog/ground-control-points-accuracy/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/blog/ground-control-points-accuracy/" />
 <priority>0.6</priority>
 </url>
 <url>
 <loc>https://droneatlas.co.il/he/blog/construction-progress-reports/</loc>
 <lastmod>2026-11-01</lastmod>
+<xhtml:link rel="alternate" hreflang="he-IL" href="https://droneatlas.co.il/he/blog/construction-progress-reports/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://droneatlas.co.il/en/blog/construction-progress-reports/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/blog/construction-progress-reports/" />
 <priority>0.6</priority>
 </url>
 <url>
 <loc>https://droneatlas.co.il/he/blog/what-is-point-cloud/</loc>
 <lastmod>2026-10-28</lastmod>
+<xhtml:link rel="alternate" hreflang="he-IL" href="https://droneatlas.co.il/he/blog/what-is-point-cloud/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://droneatlas.co.il/en/blog/what-is-point-cloud/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/blog/what-is-point-cloud/" />
 <priority>0.6</priority>
 </url>
 
@@ -493,5 +524,93 @@
 <xhtml:link rel="alternate" hreflang="en" href="https://droneatlas.co.il/en/privacy/" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/privacy/" />
 <priority>0.1</priority>
+</url>
+<url>
+<loc>https://droneatlas.co.il/en/blog/drone-mapping-cost/</loc>
+<lastmod>2026-11-29</lastmod>
+<xhtml:link rel="alternate" hreflang="he-IL" href="https://droneatlas.co.il/he/blog/drone-mapping-cost/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://droneatlas.co.il/en/blog/drone-mapping-cost/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/blog/drone-mapping-cost/" />
+<priority>0.6</priority>
+</url>
+<url>
+<loc>https://droneatlas.co.il/en/blog/stockpile-volume-calculation/</loc>
+<lastmod>2026-11-25</lastmod>
+<xhtml:link rel="alternate" hreflang="he-IL" href="https://droneatlas.co.il/he/blog/stockpile-volume-calculation/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://droneatlas.co.il/en/blog/stockpile-volume-calculation/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/blog/stockpile-volume-calculation/" />
+<priority>0.6</priority>
+</url>
+<url>
+<loc>https://droneatlas.co.il/en/blog/lidar-vs-photogrammetry/</loc>
+<lastmod>2026-11-22</lastmod>
+<xhtml:link rel="alternate" hreflang="he-IL" href="https://droneatlas.co.il/he/blog/lidar-vs-photogrammetry/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://droneatlas.co.il/en/blog/lidar-vs-photogrammetry/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/blog/lidar-vs-photogrammetry/" />
+<priority>0.6</priority>
+</url>
+<url>
+<loc>https://droneatlas.co.il/en/blog/what-is-orthophoto/</loc>
+<lastmod>2026-11-18</lastmod>
+<xhtml:link rel="alternate" hreflang="he-IL" href="https://droneatlas.co.il/he/blog/what-is-orthophoto/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://droneatlas.co.il/en/blog/what-is-orthophoto/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/blog/what-is-orthophoto/" />
+<priority>0.6</priority>
+</url>
+<url>
+<loc>https://droneatlas.co.il/en/blog/building-facade-inspection/</loc>
+<lastmod>2026-11-15</lastmod>
+<xhtml:link rel="alternate" hreflang="he-IL" href="https://droneatlas.co.il/he/blog/building-facade-inspection/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://droneatlas.co.il/en/blog/building-facade-inspection/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/blog/building-facade-inspection/" />
+<priority>0.6</priority>
+</url>
+<url>
+<loc>https://droneatlas.co.il/en/blog/solar-panel-hot-spots/</loc>
+<lastmod>2026-11-11</lastmod>
+<xhtml:link rel="alternate" hreflang="he-IL" href="https://droneatlas.co.il/he/blog/solar-panel-hot-spots/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://droneatlas.co.il/en/blog/solar-panel-hot-spots/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/blog/solar-panel-hot-spots/" />
+<priority>0.6</priority>
+</url>
+<url>
+<loc>https://droneatlas.co.il/en/blog/dtm-vs-dsm/</loc>
+<lastmod>2026-11-08</lastmod>
+<xhtml:link rel="alternate" hreflang="he-IL" href="https://droneatlas.co.il/he/blog/dtm-vs-dsm/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://droneatlas.co.il/en/blog/dtm-vs-dsm/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/blog/dtm-vs-dsm/" />
+<priority>0.6</priority>
+</url>
+<url>
+<loc>https://droneatlas.co.il/en/blog/ground-control-points-accuracy/</loc>
+<lastmod>2026-11-04</lastmod>
+<xhtml:link rel="alternate" hreflang="he-IL" href="https://droneatlas.co.il/he/blog/ground-control-points-accuracy/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://droneatlas.co.il/en/blog/ground-control-points-accuracy/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/blog/ground-control-points-accuracy/" />
+<priority>0.6</priority>
+</url>
+<url>
+<loc>https://droneatlas.co.il/en/blog/construction-progress-reports/</loc>
+<lastmod>2026-11-01</lastmod>
+<xhtml:link rel="alternate" hreflang="he-IL" href="https://droneatlas.co.il/he/blog/construction-progress-reports/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://droneatlas.co.il/en/blog/construction-progress-reports/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/blog/construction-progress-reports/" />
+<priority>0.6</priority>
+</url>
+<url>
+<loc>https://droneatlas.co.il/en/blog/what-is-point-cloud/</loc>
+<lastmod>2026-10-28</lastmod>
+<xhtml:link rel="alternate" hreflang="he-IL" href="https://droneatlas.co.il/he/blog/what-is-point-cloud/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://droneatlas.co.il/en/blog/what-is-point-cloud/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/blog/what-is-point-cloud/" />
+<priority>0.6</priority>
+</url>
+<url>
+<loc>https://droneatlas.co.il/en/blog/</loc>
+<lastmod>2026-11-29</lastmod>
+<xhtml:link rel="alternate" hreflang="he-IL" href="https://droneatlas.co.il/he/blog/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://droneatlas.co.il/en/blog/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/blog/" />
+<priority>0.6</priority>
 </url>
 </urlset>

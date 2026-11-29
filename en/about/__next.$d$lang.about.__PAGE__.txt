@@ -2,7 +2,7 @@
 4:"/_next/static/chunks/3qfy96eoyh-ek.js"
 5:I[39756,["$4"],"default"]
 6:I[37457,["$4"],"default"]
-b:"/_next/static/chunks/25_gzn5hgng9h.js"
+b:"/_next/static/chunks/25_gzn5hgng9h.js?v=enblog"
 c:I[22016,["$b"],""]
 14:"ViewportBoundary"
 15:I[97367,["$4"],"$14"]
