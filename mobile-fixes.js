@@ -215,10 +215,25 @@
     waTimer = window.setTimeout(applyWhatsApp, 50);
   }
 
+  function nudgeLidarPhoto() {
+    if (!phoneLayout()) return;
+    var img = document.querySelector("#sensor-panel img");
+    if (!img) return;
+    img.loading = "eager";
+    if (!img.complete || img.naturalWidth === 0) {
+      var src = img.getAttribute("src");
+      if (src) img.src = src;
+    }
+  }
+
   function whenWhatsAppReady() {
     applyWhatsApp();
+    nudgeLidarPhoto();
     window.addEventListener("resize", scheduleWhatsApp);
-    window.addEventListener("pageshow", scheduleWhatsApp);
+    window.addEventListener("pageshow", function () {
+      scheduleWhatsApp();
+      nudgeLidarPhoto();
+    });
     window.addEventListener(
       "scroll",
       function () {

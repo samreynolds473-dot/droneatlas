@@ -167,6 +167,14 @@
     text-align: center;
   }
 
+  /* The LiDAR compare canvas is a 1600×1100 drawing. Phones often leave it
+     blank or ignore the clip, so the dark fill covers the photo. Show the photo. */
+  #sensor-panel canvas,
+  #sensor-panel [role="slider"],
+  #sensor-panel div.cursor-ew-resize {
+    display: none !important;
+  }
+
   /* Room so the fixed WhatsApp button does not sit on the footer contact line. */
   footer {
     padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
