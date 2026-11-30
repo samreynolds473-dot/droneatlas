@@ -240,6 +240,37 @@
   display: block;
 }
 
+/* Header and footer logo: the whole mark is the homepage button.
+   The wordmark is stroked, so its painted pixels are a thin target.
+   Let the link box receive the tap instead. */
+a[aria-label*="דף הבית"],
+a[aria-label*="home"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  position: relative;
+  z-index: 2;
+}
+
+a[aria-label*="דף הבית"] svg,
+a[aria-label*="home"] svg {
+  pointer-events: none;
+}
+
+/* The header's view-transition group used animation: none, so the
+   browser never finished the transition and the overlay kept the clicks.
+   A one-millisecond animation lets that group end. */
+::view-transition-group(site-header) {
+  animation: da-vt-end 1ms linear both !important;
+}
+
+@keyframes da-vt-end {
+  to {
+    opacity: 1;
+  }
+}
+
 /* Footer phone, WhatsApp and email. One chip per row on every viewport.
    Icons are CSS backgrounds so they are not part of the React tree. */
 .da-footer-contact {

@@ -102,18 +102,28 @@
 
   window.addEventListener("resize", syncRestoration);
 
+  function homeHref(href) {
+    if (!href || href.charAt(0) !== "/") return "";
+    var path = href.split("#")[0].split("?")[0];
+    if (path.length > 1 && path.charAt(path.length - 1) === "/") path = path.slice(0, -1);
+    if (path === "/he" || path === "/en") return path + "/";
+    return "";
+  }
+
   document.addEventListener(
     "click",
     function (event) {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
       var link = event.target.closest && event.target.closest("a");
       if (!link) return;
-      if (!link.hasAttribute("hreflang") && !link.hasAttribute("hrefLang")) return;
       var href = link.getAttribute("href");
+      var home = homeHref(href);
+      var lang = link.hasAttribute("hreflang") || link.hasAttribute("hrefLang");
+      if (!home && !lang) return;
       if (!href || href.charAt(0) !== "/") return;
       event.preventDefault();
       event.stopPropagation();
-      location.assign(href);
+      location.assign(home || href);
     },
     true
   );
