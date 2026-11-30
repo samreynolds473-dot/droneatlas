@@ -217,58 +217,61 @@
     }
   }
 
-  var MOBILE_VIDEO = {
-    "hero-turbine.mp4": "/videos/mobile/hero-turbine.mp4",
-    "hero-coast-works.mp4": "/videos/mobile/hero-coast-works.mp4",
-    "hero-site-works.mp4": "/videos/mobile/hero-site-works.mp4",
-    "hero-earthworks.mp4": "/videos/mobile/hero-earthworks.mp4",
-    "hero-drone-solar.mp4": "/videos/mobile/hero-drone-solar.mp4",
-    "quarry-loading.mp4": "/videos/mobile/quarry-loading.mp4",
-    "reel-ancient-site.mp4": "/videos/mobile/reel-ancient-site.mp4"
-  };
+  function hiddenSlide(video) {
+    return (" " + video.className + " ").indexOf(" opacity-0 ") !== -1;
+  }
 
-  function lightVideos() {
-    if (!phoneLayout()) return;
+  function deferVideos() {
     var videos = document.querySelectorAll("video");
     for (var i = 0; i < videos.length; i++) {
       var video = videos[i];
-      if (video.getAttribute("data-mobile-video")) continue;
+      if (video.getAttribute("data-da-defer")) continue;
       if (video.hasAttribute("autoplay") || video.autoplay) continue;
+      var saved = [];
       var sources = video.querySelectorAll("source");
-      var mp4 = null;
-      for (var s = sources.length - 1; s >= 0; s--) {
-        var raw = sources[s].getAttribute("src") || "";
-        if (raw.indexOf(".webm") !== -1) {
-          sources[s].parentNode.removeChild(sources[s]);
-          continue;
-        }
-        if (raw.indexOf(".mp4") !== -1) mp4 = sources[s];
+      for (var s = 0; s < sources.length; s++) {
+        var src = sources[s].getAttribute("src");
+        if (!src) continue;
+        saved.push({ el: sources[s], src: src });
+        sources[s].removeAttribute("src");
       }
-      var direct = !mp4;
-      var current = mp4 ? mp4.getAttribute("src") : (video.getAttribute("src") || "");
-      if (!current || current.indexOf(".mp4") === -1) continue;
-      var file = current.split("?")[0].split("/").pop();
-      var mobile = MOBILE_VIDEO[file];
-      if (!mobile) continue;
-      video.setAttribute("data-mobile-video", "1");
-      if (mp4) mp4.removeAttribute("src");
-      if (direct) video.removeAttribute("src");
+      var direct = video.getAttribute("src");
+      if (direct) {
+        saved.push({ el: video, src: direct });
+        video.removeAttribute("src");
+      }
+      if (!saved.length) continue;
+      video.setAttribute("data-da-defer", "1");
       video.preload = "none";
       try { video.load(); } catch (err) {}
-      (function (node, url, el, useVideo) {
-        var io = new IntersectionObserver(function (entries) {
-          for (var n = 0; n < entries.length; n++) {
-            if (!entries[n].isIntersecting) continue;
-            if (useVideo) el.setAttribute("src", url);
-            else node.setAttribute("src", url);
-            el.preload = "metadata";
-            try { el.load(); } catch (err) {}
-            io.disconnect();
-            return;
-          }
-        }, { rootMargin: "240px" });
-        io.observe(el);
-      })(mp4, mobile, video, direct);
+      bindDeferred(video, saved);
+    }
+  }
+
+  function bindDeferred(video, saved) {
+    var loaded = false;
+    function arm() {
+      if (loaded || hiddenSlide(video)) return;
+      loaded = true;
+      for (var i = 0; i < saved.length; i++) saved[i].el.setAttribute("src", saved[i].src);
+      video.preload = "auto";
+      try { video.load(); } catch (err) {}
+      var pending = video.play();
+      if (pending && pending.catch) pending.catch(function () {});
+    }
+    var io = new IntersectionObserver(function (entries) {
+      for (var n = 0; n < entries.length; n++) {
+        if (entries[n].isIntersecting) arm();
+        else if (!video.paused) video.pause();
+      }
+    }, { rootMargin: "200px" });
+    io.observe(video);
+    if (window.MutationObserver) {
+      new MutationObserver(function () {
+        if (hiddenSlide(video)) {
+          if (!video.paused) video.pause();
+        } else arm();
+      }).observe(video, { attributes: true, attributeFilter: ["class"] });
     }
   }
 
@@ -293,18 +296,18 @@
       allowDom = true;
       applyWhatsApp();
       nudgeLidarPhoto();
-      lightVideos();
+      deferVideos();
       [300, 1000].forEach(function (delay) {
         window.setTimeout(applyWhatsApp, delay);
       });
       window.addEventListener("resize", function () {
         scheduleWhatsApp();
-        lightVideos();
+        deferVideos();
       });
       window.addEventListener("pageshow", function () {
         scheduleWhatsApp();
         nudgeLidarPhoto();
-        lightVideos();
+        deferVideos();
       });
       if (window.MutationObserver && document.body) {
         new MutationObserver(function () {
