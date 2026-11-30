@@ -203,46 +203,6 @@
     display: none !important;
   }
 
-  /* Footer phone and email: one row each, with an icon added after load. */
-  footer p:has(> a[href^="tel:"]) {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.55rem;
-  }
-
-  footer p:has(> a[href^="tel:"]) > span[aria-hidden="true"] {
-    display: none;
-  }
-
-  footer a[href^="tel:"],
-  footer a[href^="mailto:"] {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-  }
-
-  a.da-whatsapp-row {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    min-height: 44px;
-    color: inherit;
-    text-decoration: none;
-    font-size: 0.875rem;
-    line-height: 1.4;
-  }
-
-  .da-contact-icon {
-    width: 16px;
-    height: 16px;
-    flex: 0 0 auto;
-    color: var(--color-accent, #1fc160);
-  }
-
-  p + a.da-whatsapp-row {
-    margin-top: 0.55rem;
-  }
 }
 
 /* Social row. Visible on desktop and mobile; only the new links are styled. */
@@ -278,4 +238,81 @@
   width: 20px;
   height: 20px;
   display: block;
+}
+
+/* Footer phone, WhatsApp and email. One chip per row on every viewport.
+   Icons are CSS backgrounds so they are not part of the React tree. */
+.da-footer-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.55rem;
+  margin-top: 1.35rem;
+  max-width: 24rem;
+}
+
+.da-footer-contact-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding-block: 0.3rem;
+  padding-inline-start: 0.4rem;
+  padding-inline-end: 0.85rem;
+  box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  color: inherit;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-decoration: none;
+  text-align: start;
+}
+
+.da-footer-contact-row:hover {
+  border-color: color-mix(in srgb, #1fc160 65%, transparent);
+  background: color-mix(in srgb, #1fc160 14%, transparent);
+}
+
+.da-footer-contact-row:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.da-footer-contact-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background-color: #1fc160;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.da-footer-contact-icon-wa {
+  background-color: #25d366;
+}
+
+.da-footer-contact-icon-phone {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8'%3E%3Cpath d='M8 3.5h2.1l1.1 2.8-1.5 1a12 12 0 0 0 5.9 5.9l1-1.5 2.8 1.1V15a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 5 8.7 2 2 0 0 1 7 6.5V3.5h1z'/%3E%3C/svg%3E");
+}
+
+.da-footer-contact-icon-mail {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8'%3E%3Crect x='3.5' y='5.5' width='17' height='13' rx='1.6'/%3E%3Cpath d='M4 7.2 12 13l8-5.8'/%3E%3C/svg%3E");
+}
+
+.da-footer-contact-icon-wa {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='M12 4.2a7.3 7.3 0 0 0-6.3 11L4.4 19.6l4.5-1.2A7.3 7.3 0 1 0 12 4.2z'/%3E%3Cpath d='M9.1 10.1c.15 1.5 1.45 2.8 3 3.2.35.08.7 0 1-.25l.55-.6c.15-.15.4-.15.55-.05l1.15.45c.25.1.4.35.3.6-.25.7-1 1.15-1.75 1.05-2-.15-3.9-2.05-4.35-4-.15-.7.15-1.4.8-1.65l.45-.15c.2-.08.4 0 .5.15l.45.8c.1.15.08.35-.05.5l-.4.35z'/%3E%3C/svg%3E");
+}
+
+.da-footer-contact-label {
+  min-width: 0;
 }

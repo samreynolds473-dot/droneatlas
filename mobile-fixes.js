@@ -165,7 +165,7 @@
       for (var i = 0; i < blocks.length; i++) {
         var p = blocks[i];
         var row = rowFor(p);
-        if (!narrow) {
+        if (!narrow || p.closest("footer")) {
           if (row) row.remove();
           continue;
         }
@@ -194,28 +194,6 @@
     waTimer = window.setTimeout(applyWhatsApp, 50);
   }
 
-  var PHONE_ICON =
-    '<svg class="da-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 3.5h2.1l1.1 2.8-1.5 1a12 12 0 0 0 5.9 5.9l1-1.5 2.8 1.1V15a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 5 8.7 2 2 0 0 1 7 6.5V3.5h1z"/></svg>';
-  var MAIL_ICON =
-    '<svg class="da-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.6"/><path d="M4 7.2 12 13l8-5.8"/></svg>';
-
-  function applyFooterContact() {
-    var narrow = phoneLayout();
-    var blocks = document.querySelectorAll("footer p");
-    for (var i = 0; i < blocks.length; i++) {
-      var p = blocks[i];
-      var tel = p.querySelector('a[href^="tel:"]');
-      var mail = p.querySelector('a[href^="mailto:"]');
-      if (!tel || !mail) continue;
-      p.querySelectorAll('a[href^="tel:"] .da-contact-icon, a[href^="mailto:"] .da-contact-icon').forEach(function (icon) {
-        icon.remove();
-      });
-      if (!narrow) continue;
-      tel.insertAdjacentHTML("afterbegin", PHONE_ICON);
-      mail.insertAdjacentHTML("afterbegin", MAIL_ICON);
-    }
-  }
-
   function nudgeLidarPhoto() {
     if (!phoneLayout()) return;
     var img = document.querySelector("#sensor-panel img");
@@ -230,21 +208,13 @@
   function whenWhatsAppReady() {
     applyWhatsApp();
     nudgeLidarPhoto();
-    applyFooterContact();
     [300, 1000].forEach(function (delay) {
-      window.setTimeout(function () {
-        applyWhatsApp();
-        applyFooterContact();
-      }, delay);
+      window.setTimeout(applyWhatsApp, delay);
     });
-    window.addEventListener("resize", function () {
-      scheduleWhatsApp();
-      applyFooterContact();
-    });
+    window.addEventListener("resize", scheduleWhatsApp);
     window.addEventListener("pageshow", function () {
       scheduleWhatsApp();
       nudgeLidarPhoto();
-      applyFooterContact();
     });
     if (window.MutationObserver && document.body) {
       new MutationObserver(function () {
@@ -257,8 +227,6 @@
           if (!narrow && rowFor(blocks[i])) missing = true;
         }
         if (missing) scheduleWhatsApp();
-        var tel = document.querySelector('footer a[href^="tel:"]');
-        if (narrow && tel && !tel.querySelector(".da-contact-icon")) applyFooterContact();
       }).observe(document.body, { childList: true, subtree: true });
     }
   }
