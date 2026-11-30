@@ -138,16 +138,35 @@
   }
 
   var ready = false;
+  function reactMounted(node) {
+    if (!node) return false;
+    var keys = Object.keys(node);
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i].indexOf("__reactFiber") === 0) return true;
+    }
+    return false;
+  }
   function start() {
     if (ready) return;
-    ready = true;
-    schedule();
-    new MutationObserver(function () {
-      if (ready) schedule();
-    }).observe(document.documentElement, {
-      childList: true,
-      subtree: true
-    });
+    var tries = 0;
+    function check() {
+      tries++;
+      var el = document.querySelector("footer") || document.body;
+      if (reactMounted(el) || tries > 180) {
+        ready = true;
+        schedule();
+        new MutationObserver(function () {
+          if (ready) schedule();
+        }).observe(document.documentElement, {
+          childList: true,
+          subtree: true
+        });
+        return;
+      }
+      requestAnimationFrame(check);
+    }
+    if (document.readyState === "complete") check();
+    else window.addEventListener("load", check);
   }
 
   if (document.readyState === "complete") start();

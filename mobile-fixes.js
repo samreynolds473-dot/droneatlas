@@ -188,8 +188,10 @@
     }
   }
 
+  var allowDom = false;
   var waTimer = 0;
   function scheduleWhatsApp() {
+    if (!allowDom) return;
     window.clearTimeout(waTimer);
     waTimer = window.setTimeout(applyWhatsApp, 50);
   }
@@ -205,30 +207,50 @@
     }
   }
 
-  function whenWhatsAppReady() {
-    applyWhatsApp();
-    nudgeLidarPhoto();
-    [300, 1000].forEach(function (delay) {
-      window.setTimeout(applyWhatsApp, delay);
-    });
-    window.addEventListener("resize", scheduleWhatsApp);
-    window.addEventListener("pageshow", function () {
-      scheduleWhatsApp();
-      nudgeLidarPhoto();
-    });
-    if (window.MutationObserver && document.body) {
-      new MutationObserver(function () {
-        var narrow = phoneLayout();
-        if (document.getElementById("da-whatsapp")) scheduleWhatsApp();
-        var blocks = contactParagraphs();
-        var missing = false;
-        for (var i = 0; i < blocks.length; i++) {
-          if (narrow && !rowFor(blocks[i])) missing = true;
-          if (!narrow && rowFor(blocks[i])) missing = true;
-        }
-        if (missing) scheduleWhatsApp();
-      }).observe(document.body, { childList: true, subtree: true });
+  function reactMounted(node) {
+    if (!node) return false;
+    var keys = Object.keys(node);
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i].indexOf("__reactFiber") === 0) return true;
     }
+    return false;
+  }
+
+  function whenWhatsAppReady() {
+    var tries = 0;
+    function check() {
+      tries++;
+      var el = document.querySelector("footer") || document.body;
+      if (!reactMounted(el) && tries < 180) {
+        requestAnimationFrame(check);
+        return;
+      }
+      allowDom = true;
+      applyWhatsApp();
+      nudgeLidarPhoto();
+      [300, 1000].forEach(function (delay) {
+        window.setTimeout(applyWhatsApp, delay);
+      });
+      window.addEventListener("resize", scheduleWhatsApp);
+      window.addEventListener("pageshow", function () {
+        scheduleWhatsApp();
+        nudgeLidarPhoto();
+      });
+      if (window.MutationObserver && document.body) {
+        new MutationObserver(function () {
+          var narrow = phoneLayout();
+          if (document.getElementById("da-whatsapp")) scheduleWhatsApp();
+          var blocks = contactParagraphs();
+          var missing = false;
+          for (var i = 0; i < blocks.length; i++) {
+            if (narrow && !rowFor(blocks[i])) missing = true;
+            if (!narrow && rowFor(blocks[i])) missing = true;
+          }
+          if (missing) scheduleWhatsApp();
+        }).observe(document.body, { childList: true, subtree: true });
+      }
+    }
+    check();
   }
 
   if (document.readyState === "complete") whenWhatsAppReady();
