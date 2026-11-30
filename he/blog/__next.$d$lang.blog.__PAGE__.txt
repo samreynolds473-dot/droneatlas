@@ -2,7 +2,7 @@
 4:"/_next/static/chunks/3qfy96eoyh-ek.js"
 5:I[39756,["$4"],"default"]
 6:I[37457,["$4"],"default"]
-b:"/_next/static/chunks/25_gzn5hgng9h.js?v=seoimg1"
+b:"/_next/static/chunks/25_gzn5hgng9h.js?v=speed1"
 c:"/_next/static/chunks/0qb5pj6jg2izf.js"
 d:I[13126,["$b","$c"],"BlogList"]
 11:"ViewportBoundary"

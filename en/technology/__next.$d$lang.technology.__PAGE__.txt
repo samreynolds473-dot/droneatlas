@@ -2,7 +2,7 @@
 4:"/_next/static/chunks/3qfy96eoyh-ek.js"
 5:I[39756,["$4"],"default"]
 6:I[37457,["$4"],"default"]
-b:"/_next/static/chunks/25_gzn5hgng9h.js?v=seoimg1"
+b:"/_next/static/chunks/25_gzn5hgng9h.js?v=speed1"
 c:"/_next/static/chunks/1whwc-ex55obx.js"
 d:"PauseWhenReduced"
 e:I[40454,["$b","$c"],"$d"]
