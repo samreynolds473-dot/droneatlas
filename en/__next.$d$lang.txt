@@ -5,7 +5,7 @@
 9:"/_next/static/chunks/25_gzn5hgng9h.js?v=speed1"
 a:I[2971,["$9"],"Header"]
 b:"$Sreact.view_transition"
-c:"/_next/static/chunks/1xq3r-p8w-yak.js?v=hero2"
+c:"/_next/static/chunks/1xq3r-p8w-yak.js?v=sliders1"
 d:I[22016,["$9","$c"],""]
 e:I[5500,["$9","$c"],"Image"]
 :HL["/_next/static/chunks/3a3863g0m71p9.css?v=speed1","style"]
