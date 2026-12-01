@@ -30,23 +30,50 @@
     fn();
   }
 
-  function conversion(key) {
+  /* gtag hands the hit off asynchronously. A WhatsApp or tel click
+     navigates away in the same turn, which cancels that request before
+     Google or Tag Assistant can record it. Wait for event_callback, and
+     at least 700ms, before following the link. */
+  function gtagEvent(name, fields, done) {
+    var payload = { transport_type: "beacon" };
+    if (fields) {
+      for (var key in fields) {
+        if (Object.prototype.hasOwnProperty.call(fields, key)) payload[key] = fields[key];
+      }
+    }
+    if (!done) {
+      window.gtag("event", name, payload);
+      return;
+    }
+    var finished = false;
+    function finish() {
+      if (finished) return;
+      finished = true;
+      done();
+    }
+    payload.event_callback = finish;
+    window.gtag("event", name, payload);
+    window.setTimeout(finish, 1000);
+  }
+
+  function conversion(key, done) {
     var label = CONVERSION_LABELS[key];
-    if (!label) return;
-    window.gtag("event", "conversion", {
-      send_to: GOOGLE_ADS_ID + "/" + label,
-      transport_type: "beacon"
-    });
+    if (!label) {
+      if (done) done();
+      return false;
+    }
+    gtagEvent("conversion", { send_to: GOOGLE_ADS_ID + "/" + label }, done);
+    return true;
   }
 
   function formSubmit() {
     once("form_submit", function () {
       conversion("form_submit");
-      window.gtag("event", "generate_lead", { transport_type: "beacon" });
+      gtagEvent("generate_lead");
     });
   }
 
-  function contact(method) {
+  function contact(method, done) {
     var key =
       method === "phone"
         ? "phone_click"
@@ -55,13 +82,19 @@
           : method === "email"
             ? "email_click"
             : "";
+    var ran = false;
     once("contact:" + method, function () {
-      if (key) conversion(key);
-      window.gtag("event", "contact", {
-        method: method,
-        transport_type: "beacon"
-      });
+      ran = true;
+      var pending = 1;
+      if (key && CONVERSION_LABELS[key]) pending++;
+      function step() {
+        pending--;
+        if (pending === 0 && done) done();
+      }
+      if (key && CONVERSION_LABELS[key]) conversion(key, step);
+      gtagEvent("contact", { method: method }, step);
     });
+    return ran;
   }
 
   function methodFromHref(href) {
@@ -83,12 +116,34 @@
   document.addEventListener(
     "click",
     function (event) {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       var node = event.target;
       var link = node && node.closest ? node.closest("a") : null;
       if (!link) return;
-      var method = methodFromHref(link.getAttribute("href") || "");
+      var method = methodFromHref(link.getAttribute("href") || link.href || "");
       if (!method) return;
-      contact(method);
+      var href = link.href || link.getAttribute("href");
+      var blank = (link.getAttribute("target") || "").toLowerCase() === "_blank";
+      var hold = !blank && !!href && !event.defaultPrevented;
+      if (!hold) {
+        contact(method);
+        return;
+      }
+      event.preventDefault();
+      if (window.__daNavHold) return;
+      window.__daNavHold = true;
+      var started = Date.now();
+      var ran = contact(method, function () {
+        var wait = 700 - (Date.now() - started);
+        window.setTimeout(function () {
+          window.__daNavHold = false;
+          window.location.assign(href);
+        }, wait > 0 ? wait : 0);
+      });
+      if (!ran) {
+        window.__daNavHold = false;
+        window.location.assign(href);
+      }
     },
     true
   );
