@@ -1,30 +1,49 @@
-/* Google Ads helper for the static export.
-   Labels match lib/conversions.ts. An empty label sends no conversion. */
+/* Google Ads helper. Keep GOOGLE_ADS_ID and CONVERSION_LABELS
+   identical to lib/conversions.ts. Empty labels send no conversion.
+   The same interaction is ignored for 1.5s so touch+click and a
+   double submit count once. */
 (function () {
-  var AW = "AW-18604061337";
-  var SEND_TO = {
-    quote_form: "",
-    phone_click: "",
-    whatsapp_click: "",
-    email_click: ""
+  if (window.__daTrackBound) return;
+  window.__daTrackBound = true;
+
+  var GOOGLE_ADS_ID = "AW-18604061337";
+  var CONVERSION_LABELS = {
+    phone_click: "YwUlCLK2h8MdEJnljadF",
+    whatsapp_click: "LoQmCK-2h8MdEJnljadF",
+    email_click: "",
+    form_submit: ""
   };
+  var DEDUPE_MS = 1500;
+  var lastAt = {};
 
   window.dataLayer = window.dataLayer || [];
-  window.gtag =
-    window.gtag ||
-    function () {
+  if (typeof window.gtag !== "function") {
+    window.gtag = function () {
       window.dataLayer.push(arguments);
     };
-
-  function conversion(key) {
-    var label = SEND_TO[key];
-    if (!label) return;
-    window.gtag("event", "conversion", { send_to: AW + "/" + label });
   }
 
-  function quoteForm() {
-    conversion("quote_form");
-    window.gtag("event", "generate_lead");
+  function once(key, fn) {
+    var now = Date.now();
+    if (lastAt[key] && now - lastAt[key] < DEDUPE_MS) return;
+    lastAt[key] = now;
+    fn();
+  }
+
+  function conversion(key) {
+    var label = CONVERSION_LABELS[key];
+    if (!label) return;
+    window.gtag("event", "conversion", {
+      send_to: GOOGLE_ADS_ID + "/" + label,
+      transport_type: "beacon"
+    });
+  }
+
+  function formSubmit() {
+    once("form_submit", function () {
+      conversion("form_submit");
+      window.gtag("event", "generate_lead", { transport_type: "beacon" });
+    });
   }
 
   function contact(method) {
@@ -36,8 +55,13 @@
           : method === "email"
             ? "email_click"
             : "";
-    if (key) conversion(key);
-    window.gtag("event", "contact", { method: method });
+    once("contact:" + method, function () {
+      if (key) conversion(key);
+      window.gtag("event", "contact", {
+        method: method,
+        transport_type: "beacon"
+      });
+    });
   }
 
   function methodFromHref(href) {
@@ -48,6 +72,7 @@
     if (
       value.indexOf("wa.me") !== -1 ||
       value.indexOf("api.whatsapp.com") !== -1 ||
+      value.indexOf("whatsapp:") === 0 ||
       value.indexOf("whatsapp") !== -1
     ) {
       return "whatsapp";
@@ -68,5 +93,5 @@
     true
   );
 
-  window.daTrack = { quoteForm: quoteForm, contact: contact };
+  window.daTrack = { formSubmit: formSubmit, quoteForm: formSubmit, contact: contact };
 })();

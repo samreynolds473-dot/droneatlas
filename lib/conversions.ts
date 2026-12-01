@@ -1,15 +1,14 @@
-/** Google Ads conversion labels.
- *  The live site is a static export, so the browser copy is /conversions.js.
- *  Keep the empty strings here and in that file the same.
- *  Fill a label with the Google Ads send_to suffix (the part after AW-18604061337/).
- *  An empty label does not send a conversion. */
+/** Paste the final Google Ads ID and conversion labels here.
+ *  The live site is a static export, so keep this file and /conversions.js in sync.
+ *  The tag URL in each page uses the same ID.
+ *  A label is the suffix after the ID. An empty label does not send a conversion. */
 export const GOOGLE_ADS_ID = "AW-18604061337";
 
 export const conversionLabels = {
-  quote_form: "",
-  phone_click: "",
-  whatsapp_click: "",
+  phone_click: "YwUlCLK2h8MdEJnljadF",
+  whatsapp_click: "LoQmCK-2h8MdEJnljadF",
   email_click: "",
+  form_submit: "",
 } as const;
 
 export type ConversionKey = keyof typeof conversionLabels;
@@ -22,21 +21,24 @@ function gtag(): Gtag | null {
   return typeof fn === "function" ? fn : null;
 }
 
-/** Sends a Google Ads conversion only when that label has been filled in. */
+/** Sends one Google Ads conversion when that label is filled in. */
 export function trackConversion(key: ConversionKey) {
   const label = conversionLabels[key];
   const fn = gtag();
   if (!label || !fn) return;
-  fn("event", "conversion", { send_to: `${GOOGLE_ADS_ID}/${label}` });
+  fn("event", "conversion", {
+    send_to: `${GOOGLE_ADS_ID}/${label}`,
+    transport_type: "beacon",
+  });
 }
 
-/** Successful quote or contact form. Always records a lead. */
-export function trackQuoteForm() {
-  trackConversion("quote_form");
-  gtag()?.("event", "generate_lead");
+/** One successful quote or contact form. */
+export function trackFormSubmit() {
+  trackConversion("form_submit");
+  gtag()?.("event", "generate_lead", { transport_type: "beacon" });
 }
 
-/** A click on a phone, WhatsApp, or email link. */
+/** One click on a phone, WhatsApp, or email link. */
 export function trackContact(method: "phone" | "whatsapp" | "email") {
   const key =
     method === "phone"
@@ -45,5 +47,5 @@ export function trackContact(method: "phone" | "whatsapp" | "email") {
         ? "whatsapp_click"
         : "email_click";
   trackConversion(key);
-  gtag()?.("event", "contact", { method });
+  gtag()?.("event", "contact", { method, transport_type: "beacon" });
 }
