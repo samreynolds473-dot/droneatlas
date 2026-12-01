@@ -226,6 +226,7 @@
     for (var i = 0; i < videos.length; i++) {
       var video = videos[i];
       if (video.getAttribute("data-da-defer")) continue;
+      if (video.getAttribute("aria-hidden") === "true" && !video.getAttribute("aria-label") && video.className.indexOf("opacity-") !== -1) continue;
       if (video.hasAttribute("autoplay") || video.autoplay) continue;
       var saved = [];
       var sources = video.querySelectorAll("source");
