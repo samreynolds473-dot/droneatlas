@@ -197,30 +197,6 @@
 
 }
 
-/* Technology layer stack. English labels are longer than the Hebrew ones
-   and run into the isometric photos on a phone. Keep this under 480px so
-   the desktop stack is untouched. */
-@media (max-width: 30rem) {
-  section[aria-labelledby="layers-title"] .relative.mx-auto.h-\[27rem\] ol.label-mono {
-    font-size: 0.62rem;
-    letter-spacing: 0.01em;
-  }
-
-  section[aria-labelledby="layers-title"] .relative.mx-auto.h-\[27rem\] ol.label-mono li {
-    gap: 0.28rem;
-  }
-
-  section[aria-labelledby="layers-title"] .relative.mx-auto.h-\[27rem\] ol.label-mono li > span {
-    width: 0.55rem;
-  }
-
-  section[aria-labelledby="layers-title"] .absolute.left-\[60\%\] {
-    left: 76%;
-    width: 10.25rem;
-    height: 10.25rem;
-  }
-}
-
 /* Social row. Visible on desktop and mobile; only the new links are styled. */
 .social-row {
   display: flex;
