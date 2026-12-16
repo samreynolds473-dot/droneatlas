@@ -339,3 +339,22 @@ a[aria-label*="home"] svg {
 .da-footer-contact-label {
   min-width: 0;
 }
+
+
+/* Inline links inside body paragraphs and list text, on desktop and mobile.
+   They match the surrounding text. An underline shows on hover or keyboard focus.
+   Buttons, nav, footer, cards (.group / .block) and related-guide rows stay as they are. */
+main :is(p, li) a.text-accent:not(.btn):not(.group):not(.block),
+article :is(p, li) a.text-accent:not(.btn):not(.group):not(.block) {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+  text-underline-offset: 0.18em;
+}
+
+main :is(p, li) a.text-accent:not(.btn):not(.group):not(.block):hover,
+main :is(p, li) a.text-accent:not(.btn):not(.group):not(.block):focus-visible,
+article :is(p, li) a.text-accent:not(.btn):not(.group):not(.block):hover,
+article :is(p, li) a.text-accent:not(.btn):not(.group):not(.block):focus-visible {
+  text-decoration: underline;
+}
