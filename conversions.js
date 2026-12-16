@@ -17,9 +17,11 @@
   var lastAt = {};
   var COOKIE_MAX_AGE = 90 * 24 * 60 * 60;
   var REF_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  /* Leave both empty until the lead log is ready. A WhatsApp click
-     POSTs only when url and key are set. */
-  var LEADLOG = { url: "", key: "" };
+  /* Public publishable key. The table allows anonymous insert only. */
+  var LEADLOG = {
+    url: "https://bcownjuaedikbuhzgvsl.supabase.co",
+    key: "sb_publishable_CcW-6Dk3Wu62rA1peTpE7w_lesToezw"
+  };
 
   window.dataLayer = window.dataLayer || [];
   if (typeof window.gtag !== "function") {
@@ -241,6 +243,78 @@
   }
 
   captureClickIds();
+
+  var WA_MESSAGE = "היי, אשמח לשמוע על מיפוי ברחפן";
+  var SERVICE_STYLE_ID = "da-service-actions-style";
+
+  function ensureServiceStyle() {
+    if (document.getElementById(SERVICE_STYLE_ID)) return;
+    var style = document.createElement("style");
+    style.id = SERVICE_STYLE_ID;
+    style.textContent =
+      "#da-service-actions{display:flex;gap:.5rem;margin-top:1.25rem;align-items:stretch}" +
+      "#da-service-actions .btn{flex:1 1 0;min-height:44px;height:3.25rem;padding-inline:.85rem}" +
+      "@media (min-width:768px){#da-service-actions{display:none!important}}";
+    document.head.appendChild(style);
+  }
+
+  function ensureServiceActions() {
+    var path = location.pathname.replace(/\/index\.html$/i, "");
+    if (!/^\/(he|en)\/services\/[^/]+\/?$/.test(path)) return;
+    if (document.getElementById("da-service-actions")) return;
+    var heading = document.querySelector("h1");
+    var intro = heading && heading.nextElementSibling;
+    if (!intro || intro.tagName !== "P" || !intro.parentNode) return;
+    ensureServiceStyle();
+    var english = document.documentElement.lang === "en";
+    var row = document.createElement("div");
+    row.id = "da-service-actions";
+    row.className = "da-service-actions";
+    var whatsapp = document.createElement("a");
+    whatsapp.className = "btn btn-primary";
+    whatsapp.href = "https://wa.me/972552960624?text=" + encodeURIComponent(WA_MESSAGE);
+    whatsapp.textContent = english ? "WhatsApp" : "וואטסאפ";
+    var call = document.createElement("a");
+    call.className = "btn btn-ghost";
+    call.href = "tel:+972552960624";
+    call.textContent = english ? "Call" : "התקשרו";
+    row.appendChild(whatsapp);
+    row.appendChild(call);
+    intro.parentNode.insertBefore(row, intro.nextSibling);
+  }
+
+  function reactMounted(node) {
+    if (!node) return false;
+    var keys = Object.keys(node);
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i].indexOf("__reactFiber") === 0) return true;
+    }
+    return false;
+  }
+
+  function startServiceActions() {
+    var tries = 0;
+    var watching = false;
+    function check() {
+      tries++;
+      var heading = document.querySelector("h1");
+      if ((heading && reactMounted(heading)) || tries > 180) {
+        ensureServiceActions();
+        if (!watching) {
+          watching = true;
+          new MutationObserver(function () {
+            if (!document.getElementById("da-service-actions")) ensureServiceActions();
+          }).observe(document.documentElement, { childList: true, subtree: true });
+        }
+        return;
+      }
+      window.requestAnimationFrame(check);
+    }
+    if (document.readyState === "complete") check();
+    else window.addEventListener("load", check);
+  }
+
+  startServiceActions();
 
   document.addEventListener(
     "click",
