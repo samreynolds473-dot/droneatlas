@@ -1,7 +1,7 @@
-/* Google Ads helper. Keep GOOGLE_ADS_ID and CONVERSION_LABELS
-   identical to lib/conversions.ts. Empty labels send no conversion.
-   The same interaction is ignored for 1.5s so touch+click and a
-   double submit count once. */
+/* Google Ads helper. Keep GOOGLE_ADS_ID, CONVERSION_LABELS, cookie
+   names, the ref alphabet and LEADLOG identical to lib/conversions.ts.
+   Empty labels send no conversion. The same interaction is ignored for
+   1.5s so touch+click and a double submit count once. */
 (function () {
   if (window.__daTrackBound) return;
   window.__daTrackBound = true;
@@ -15,6 +15,11 @@
   };
   var DEDUPE_MS = 1500;
   var lastAt = {};
+  var COOKIE_MAX_AGE = 90 * 24 * 60 * 60;
+  var REF_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  /* Leave both empty until the lead log is ready. A WhatsApp click
+     POSTs only when url and key are set. */
+  var LEADLOG = { url: "", key: "" };
 
   window.dataLayer = window.dataLayer || [];
   if (typeof window.gtag !== "function") {
@@ -73,6 +78,123 @@
     });
   }
 
+  function getCookie(name) {
+    var parts = document.cookie ? document.cookie.split("; ") : [];
+    var prefix = encodeURIComponent(name) + "=";
+    var plain = name + "=";
+    for (var i = 0; i < parts.length; i++) {
+      var part = parts[i];
+      if (part.indexOf(prefix) === 0) return decodeURIComponent(part.slice(prefix.length));
+      if (part.indexOf(plain) === 0) return decodeURIComponent(part.slice(plain.length));
+    }
+    return "";
+  }
+
+  function setCookie(name, value) {
+    var secure = location.protocol === "https:" ? "; Secure" : "";
+    document.cookie =
+      encodeURIComponent(name) +
+      "=" +
+      encodeURIComponent(value) +
+      "; Path=/; Max-Age=" +
+      COOKIE_MAX_AGE +
+      "; SameSite=Lax" +
+      secure;
+  }
+
+  function captureClickIds() {
+    var params;
+    try {
+      params = new URLSearchParams(location.search);
+    } catch (err) {
+      return;
+    }
+    ["gclid", "gbraid", "wbraid"].forEach(function (name) {
+      var incoming = params.get(name);
+      if (!incoming) return;
+      var cookie = "_da_" + name;
+      var stored = getCookie(cookie);
+      if (stored && stored === incoming) return;
+      setCookie(cookie, incoming);
+      setCookie(cookie + "_ts", String(Date.now()));
+    });
+  }
+
+  function clickIds() {
+    return {
+      gclid: getCookie("_da_gclid"),
+      gbraid: getCookie("_da_gbraid"),
+      wbraid: getCookie("_da_wbraid"),
+      created: {
+        gclid: getCookie("_da_gclid_ts"),
+        gbraid: getCookie("_da_gbraid_ts"),
+        wbraid: getCookie("_da_wbraid_ts")
+      }
+    };
+  }
+
+  function randomRef() {
+    var bytes = new Uint8Array(5);
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+    else {
+      for (var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+    }
+    var out = "";
+    for (var n = 0; n < bytes.length; n++) out += REF_ALPHABET[bytes[n] % REF_ALPHABET.length];
+    return out;
+  }
+
+  function ref() {
+    var existing = getCookie("_da_ref");
+    if (existing && /^[A-HJ-NP-Z2-9]{5}$/.test(existing)) return existing;
+    var created = randomRef();
+    setCookie("_da_ref", created);
+    setCookie("_da_ref_ts", String(Date.now()));
+    return created;
+  }
+
+  function decorateWhatsApp(href) {
+    var code = ref();
+    var suffix = " (ref " + code + ")";
+    try {
+      var url = new URL(href, location.href);
+      var host = url.hostname.replace(/^www\./, "");
+      if (host !== "wa.me" && host !== "api.whatsapp.com") return href;
+      var text = url.searchParams.get("text") || "";
+      if (/\(ref [A-HJ-NP-Z2-9]{5}\)/.test(text)) return url.toString();
+      url.searchParams.set("text", text ? text + suffix : "(ref " + code + ")");
+      return url.toString();
+    } catch (err) {
+      return href;
+    }
+  }
+
+  function leadLog() {
+    if (!LEADLOG.url || !LEADLOG.key) return;
+    var ids = clickIds();
+    var payload = {
+      ref: ref(),
+      gclid: ids.gclid || "",
+      gbraid: ids.gbraid || "",
+      wbraid: ids.wbraid || "",
+      page: location.pathname,
+      lang: document.documentElement.lang === "en" ? "en" : "he"
+    };
+    try {
+      fetch(LEADLOG.url + "/rest/v1/wa_leads", {
+        method: "POST",
+        keepalive: true,
+        headers: {
+          apikey: LEADLOG.key,
+          Authorization: "Bearer " + LEADLOG.key,
+          Prefer: "return=minimal",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      }).catch(function () {});
+    } catch (err) {}
+  }
+
   function contact(method, done) {
     var key =
       method === "phone"
@@ -85,6 +207,7 @@
     var ran = false;
     once("contact:" + method, function () {
       ran = true;
+      if (method === "whatsapp") leadLog();
       var pending = 1;
       if (key && CONVERSION_LABELS[key]) pending++;
       function step() {
@@ -113,6 +236,12 @@
     return "";
   }
 
+  function isDirectWhatsApp(href) {
+    return /https?:\/\/(?:www\.)?(?:wa\.me|api\.whatsapp\.com)\//i.test(String(href || ""));
+  }
+
+  captureClickIds();
+
   document.addEventListener(
     "click",
     function (event) {
@@ -123,6 +252,10 @@
       var method = methodFromHref(link.getAttribute("href") || link.href || "");
       if (!method) return;
       var href = link.href || link.getAttribute("href");
+      if (method === "whatsapp" && isDirectWhatsApp(href)) {
+        href = decorateWhatsApp(href);
+        link.href = href;
+      }
       var blank = (link.getAttribute("target") || "").toLowerCase() === "_blank";
       var hold = !blank && !!href && !event.defaultPrevented;
       if (!hold) {
@@ -148,5 +281,12 @@
     true
   );
 
-  window.daTrack = { formSubmit: formSubmit, quoteForm: formSubmit, contact: contact };
+  window.daTrack = {
+    formSubmit: formSubmit,
+    quoteForm: formSubmit,
+    contact: contact,
+    ref: ref,
+    clickIds: clickIds,
+    decorateWhatsApp: decorateWhatsApp
+  };
 })();

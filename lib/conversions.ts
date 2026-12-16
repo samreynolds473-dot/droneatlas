@@ -13,6 +13,22 @@ export const conversionLabels = {
 
 export type ConversionKey = keyof typeof conversionLabels;
 
+/** 90 days. A stored click ID is replaced only when a different one arrives. */
+export const CLICK_ID_MAX_AGE = 90 * 24 * 60 * 60;
+
+export const clickIdCookies = {
+  gclid: "_da_gclid",
+  gbraid: "_da_gbraid",
+  wbraid: "_da_wbraid",
+} as const;
+
+/** No I, O, 0 or 1, so a ref can be read back from a screenshot. */
+export const REF_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+export const REF_COOKIE = "_da_ref";
+
+/** Leave both empty until the lead log is ready. */
+export const LEADLOG = { url: "", key: "" };
+
 type Gtag = (...args: unknown[]) => void;
 
 function gtag(): Gtag | null {
