@@ -408,14 +408,12 @@
 <xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/blog/" />
 <priority>0.6</priority>
 </url>
-</url>
 <url>
 <loc>https://droneatlas.co.il/he/blog/drone-mapping-guide/</loc>
 <lastmod>2026-12-16</lastmod>
 <xhtml:link rel="alternate" hreflang="he-IL" href="https://droneatlas.co.il/he/blog/drone-mapping-guide/" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/blog/drone-mapping-guide/" />
 <priority>0.6</priority>
-</url>
 </url>
 <url>
 <loc>https://droneatlas.co.il/he/blog/drone-aerial-photography/</loc>
