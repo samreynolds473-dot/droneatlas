@@ -26,8 +26,11 @@ export const clickIdCookies = {
 export const REF_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 export const REF_COOKIE = "_da_ref";
 
-/** Leave both empty until the lead log is ready. */
-export const LEADLOG = { url: "", key: "" };
+/** Public publishable key. The table allows anonymous insert only. */
+export const LEADLOG = {
+  url: "https://bcownjuaedikbuhzgvsl.supabase.co",
+  key: "sb_publishable_CcW-6Dk3Wu62rA1peTpE7w_lesToezw",
+};
 
 type Gtag = (...args: unknown[]) => void;
 
