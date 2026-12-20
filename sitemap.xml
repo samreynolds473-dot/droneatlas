@@ -627,4 +627,20 @@
 <xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/blog/" />
 <priority>0.6</priority>
 </url>
+<url>
+<loc>https://droneatlas.co.il/he/inspections/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="he-IL" href="https://droneatlas.co.il/he/inspections/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://droneatlas.co.il/en/inspections/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/inspections/" />
+<priority>0.8</priority>
+</url>
+<url>
+<loc>https://droneatlas.co.il/en/inspections/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="he-IL" href="https://droneatlas.co.il/he/inspections/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://droneatlas.co.il/en/inspections/" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://droneatlas.co.il/he/inspections/" />
+<priority>0.8</priority>
+</url>
 </urlset>
